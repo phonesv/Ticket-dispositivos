@@ -74,14 +74,14 @@ const LEGAL = 'Este ticket no sustituye su factura electrónica, enviada a su co
 /* ======================================= */
 
 /* Parámetros de URL = columnas de AppSheet:
-   IMEI, Telefono, Nombre, Nombre_Vendedor, Fecha_Venta, TipoModelo, Modelo, Capacidad, Color,
+   IMEI, Telefono, Nombre, Nombre_Vendedor, POS, Fecha_Venta, TipoModelo, Modelo, Capacidad, Color,
    Estado_Dispositivo, Precio_Venta, Costo_Envio, Total, Tipo_Pago */
 const q = new URLSearchParams(location.search);
 const hayDatos = [...q.keys()].length > 0;
 const get = k => (q.get(k) || '').trim();
 
 const DEMO = {
-  IMEI:'356938035643809', Telefono:'7000-0000', Nombre:'Cliente de prueba', Nombre_Vendedor:'Jairo', Fecha_Venta:'17/10/2026',
+  IMEI:'356938035643809', Telefono:'7000-0000', Nombre:'Cliente de prueba', Nombre_Vendedor:'Jairo', POS:'WhatsApp', Fecha_Venta:'17/10/2026',
   TipoModelo:'Celular', Modelo:'iPhone 13', Capacidad:'128 GB', Color:'Medianoche', Estado_Dispositivo:'Usado',
   Precio_Venta:'420', Costo_Envio:'3.50', Total:'423.50', Tipo_Pago:'Efectivo'
 };
@@ -174,6 +174,7 @@ function modeloTicket(){
   filaSi('Cliente:', D.Nombre);
   filaSi('Tel:', D.Telefono);
   filaSi('Asistente:', D.Nombre_Vendedor);
+  filaSi('Punto de venta:', D.POS);
   sep();
 
   set({ b: true }); fila('DESCRIPCIÓN', 'IMPORTE'); set({ b: false }); sep();
