@@ -199,6 +199,14 @@ function modeloTicket(){
     ln(a); partir(b, w).forEach(t => ln(' '.repeat(w - t.length) + t));
   };
   const filaSi = (a, b) => { if (b) fila(a, b); };
+  // Pago: la etiqueta queda a la izquierda y el texto baja en su propia columna, siempre a la derecha
+  const filaPago = (a, b) => {
+    if (!b) return;
+    const w = cols(), ancho = w - a.length - 2;
+    // Se mantienen juntos: "(12 meses)", "a 24 meses", "Banco X" y el signo con lo que le sigue ("+ $350.00", "- Banco X")
+    const junto = b.replace(/(\d+) (mes(?:es)?)/g, '$1\u0001$2').replace(/\bBanco (?=\S)/g, 'Banco\u0001').replace(/ ([-+\/|]) /g, ' $1\u0001');
+    partir(junto, ancho).map(t => t.replace(/\u0001/g, ' ')).forEach((t, i) => { const izq = i ? '' : a; ln(izq + ' '.repeat(w - izq.length - t.length) + t); });
+  };
 
   /* Datos */
   const cap = (D.Capacidad || '').trim();
@@ -244,7 +252,7 @@ function modeloTicket(){
   set({ b: true, x2: true }); fila('TOTAL:', money(total)); set({ b: false, x2: false });
   sep();
 
-  filaSi('Pago:', 'Banco' in D   // los enlaces anteriores no mandan Banco: siguen mostrando la descripción
+  filaPago('Pago:', 'Banco' in D   // los enlaces anteriores no mandan Banco: siguen mostrando la descripción
     ? textoPago({ tipo:D.Tipo_Pago, desc:D.Descripcion_Pago, monto:D.Monto_Tarjeta, banco:D.Banco, meses:D.Meses,
                   monto2:D.Monto_Tarjeta2, banco2:D.Banco2, meses2:D.Meses2, total:D.Total })
     : limpiarPago(D.Descripcion_Pago) || D.Tipo_Pago);
